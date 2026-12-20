@@ -12,8 +12,8 @@ DB_CONFIG = {
     "port": int(os.environ.get("DB_PORT", "4000")),
     "user": os.environ.get("DB_USER", ""),
     "password": os.environ.get("DB_PASSWORD", ""),
-    "database": os.environ.get("DB_NAME", "DigiWare"),
-    "ssl_ca": "/etc/ssl/certs/ca-certificates.crt",
+    "database": os.environ.get("DB_NAME", "digiWare"),
+    "ssl_ca": "/etc/secrets/isrgrootx1.pem",
     "ssl_verify_cert": True,
     "ssl_verify_identity": True,
 }
