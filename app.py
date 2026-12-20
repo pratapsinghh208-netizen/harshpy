@@ -51,7 +51,10 @@ h1,h2{margin-top:0}.muted{color:#64748b;font-size:13px}
 """
 
 def db():
-    return mysql.connector.connect(**DB_CONFIG)
+    return mysql.connector.connect(
+        **DB_CONFIG,
+        connection_timeout=10
+    )
 
 def login_required(fn):
     @wraps(fn)
