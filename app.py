@@ -8,10 +8,14 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "change-this-before-deployment")
 
 DB_CONFIG = {
-    "host": os.environ.get("DB_HOST", "localhost"),
-    "user": os.environ.get("DB_USER", "root"),
+    "host": os.environ.get("DB_HOST", ""),
+    "port": int(os.environ.get("DB_PORT", "4000")),
+    "user": os.environ.get("DB_USER", ""),
     "password": os.environ.get("DB_PASSWORD", ""),
     "database": os.environ.get("DB_NAME", "DigiWare"),
+    "ssl_ca": "/etc/ssl/certs/ca-certificates.crt",
+    "ssl_verify_cert": True,
+    "ssl_verify_identity": True,
 }
 
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
